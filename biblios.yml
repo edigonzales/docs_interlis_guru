@@ -1,0 +1,57 @@
+site:
+  title: INTERLIS-Dokumentation
+  url: https://docs.interlis.guru
+  logo: ililogo.png
+  default_language: de
+
+output:
+  #dir: /Users/stefan/tmp/biblios/site
+  dir: ./site
+  clean: true
+
+ui:
+  sidebar_toc_depth: 1
+  content_toc: off
+
+content:
+  sources:
+    - id: refhb
+      display_name: INTERLIS Referenzhandbuch
+      url: https://codeberg.org/edigonzales/doc-interlis-refhb24.git
+      branches:
+        - name: main
+          display_version: Latest
+      start_path: docs
+      start_page: refhb24_0_vorwort.adoc
+      default_version: main
+      render_mode: single_page
+      master_file: master.adoc
+      sidebar_toc_numbers: on
+      navigation:
+        file: nav.yml
+
+    # - id: docs-a
+    #   display_name: Documentation A
+    #   url: file:///Users/stefan/sources/thoth/.demo/biblios/repos/docs-a
+    #   branches:
+    #     - name: main
+    #       display_version: Latest
+    #     - name: v1.x
+    #       display_version: Version 1.x
+    #   start_path: docs
+    #   default_version: main
+    #   navigation:
+    #     file: nav.yml
+
+    # - id: docs-b
+    #   display_name: Documentation B
+    #   url: file:///Users/stefan/sources/thoth/.demo/biblios/repos/docs-b
+    #   branches:
+    #     - name: main
+    #       display_version: Latest
+    #     - name: v1.x
+    #       display_version: Version 1.x
+    #   start_path: docs
+    #   default_version: main
+    #   navigation:
+    #     file: nav.yml
