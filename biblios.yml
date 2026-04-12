@@ -27,8 +27,18 @@ content:
       render_mode: single_page
       master_file: master.adoc
       sidebar_toc_numbers: on
-      navigation:
-        file: nav.yml
+    - id: ili2db
+      display_name: ili2db
+      url: https://codeberg.org/edigonzales/doc-interlis-ili2db.git
+      branches:
+        - name: main
+          display_version: Latest
+      start_path: docs
+      start_page: ili2db.adoc
+      default_version: main
+      render_mode: single_page
+      master_file: ili2db.adoc
+      sidebar_toc_numbers: on
 
     # - id: docs-a
     #   display_name: Documentation A
