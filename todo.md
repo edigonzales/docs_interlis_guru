@@ -2,11 +2,19 @@
 - Example 2 ??
 - Bei Examples wird der Codeblock centered -> anschauen und grösseres Padding, das nicht mehr da sein sollte. -> Vgl. geostandards und PDF.
 - xref
-- Anführungszeichen
+- Anführungszeichen, z.B. Buchstaben "de", "at" und "ch” festgelegt
 - Unterkapitel im TOC
+- Hier hats ne komische fette 1 "Im PDF-Dokument des Referenzhandbuchs (Version 2.1.0) ist an dieser Stelle die Regel RestrictedClassOrStructureRef abgebildet. Diese wird in INTERLIS 2.4 nicht mehr verwendet und deshalb aus der Online-Version entfernt. Siehe dazu auch dieses Issue."
+- :noindex: in einzelnen Dateien? brauche ich das?
+- "<LATIN CAPITAL LETTER C WITH CIRCUMFLEX><COMBINING CEDILLA> besteht, ebenso die Länge 1 wie die äquivalente Zeichenkette <LATIN CAPITAL LETTER C>< COMBINING CIRCUMFLEX ACCENT><COMBINING CEDILLA>. G" ->>>??
 
+
+- Es sind folgende Standardfunktionen definiert: -> bullets mit code ist hässlich.
 
 ## thoth-biblios
+- line-height ist bei mir wohl anderswo definiert. wenn es im .doc-content body oder so ist, greift es auch z.B. bei *<newline>Syntaxregel und wir wollen wir eigentlich "1".
+- Abstand zwischen Unterkapitel ist zu gross.
+
 - Schriften.css umstellen (analog jetbrains mono)
 - Grautöne...
 

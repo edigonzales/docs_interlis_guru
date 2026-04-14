@@ -10,7 +10,7 @@ output:
   clean: true
 
 ui:
-  sidebar_toc_depth: 1
+  sidebar_toc_depth: 3
   content_toc: off
 
 content:
