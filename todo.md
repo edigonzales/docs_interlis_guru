@@ -13,7 +13,7 @@
 
 ## thoth-biblios
 - line-height ist bei mir wohl anderswo definiert. wenn es im .doc-content body oder so ist, greift es auch z.B. bei *<newline>Syntaxregel und wir wollen wir eigentlich "1".
-- Abstand zwischen Unterkapitel ist zu gross.
+- Abstand zwischen Unterkapitel ist zu gross. 
 
 - Schriften.css umstellen (analog jetbrains mono)
 - Grautöne...
