@@ -31,9 +31,12 @@ content:
     - id: ili2db
       display_name: ili2db
       url: https://codeberg.org/edigonzales/doc-interlis-ili2db.git
+      #url: file:///Users/stefan/sources/doc-interlis-ili2db
       branches:
-        - name: main
-          display_version: Latest
+        - name: release/5.5.1
+          display_version: v5.5.1
+        - name: release/5.2.2
+          display_version: v5.2.2
       start_path: docs
       start_page: ili2db.adoc
       default_version: main
