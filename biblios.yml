@@ -13,6 +13,9 @@ ui:
   sidebar_toc_depth: 3
   content_toc: off
 
+pdf:
+  enabled: false
+
 content:
   sources:
     - id: refhb
@@ -27,6 +30,21 @@ content:
       render_mode: single_page
       master_file: master.adoc
       sidebar_toc_numbers: on
+
+    - id: userhb
+      display_name: INTERLIS Benutzerhandbuch
+      #url: https://codeberg.org/edigonzales/doc-interlis-userhb.git
+      url: file:///Users/stefan/sources/doc-interlis-userhb
+      branches:
+        - name: main
+          display_version: v2.3
+      start_path: docs
+      start_page: master.adoc
+      default_version: main
+      render_mode: single_page
+      master_file: master.adoc
+      sidebar_toc_numbers: on
+
 
     - id: ili2db
       display_name: ili2db
