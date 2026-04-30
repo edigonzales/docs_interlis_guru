@@ -23,10 +23,10 @@ content:
       url: https://codeberg.org/edigonzales/doc-interlis-refhb24.git
       branches:
         - name: main
-          display_version: Latest
+          display_version: v2.1.0
       start_path: docs
       start_page: refhb24_0_vorwort.adoc
-      default_version: main
+      default_version: v2.1.0
       render_mode: single_page
       master_file: master.adoc
       sidebar_toc_numbers: on
@@ -37,10 +37,10 @@ content:
       url: file:///Users/stefan/sources/doc-interlis-userhb
       branches:
         - name: main
-          display_version: v2.3
+          display_version: v1.0.0
       start_path: docs
       start_page: master.adoc
-      default_version: main
+      default_version: v1.0.0
       render_mode: single_page
       master_file: master.adoc
       sidebar_toc_numbers: on
@@ -57,7 +57,7 @@ content:
           display_version: v5.2.2
       start_path: docs
       start_page: ili2db.adoc
-      default_version: main
+      default_version: v5.5.1
       render_mode: single_page
       master_file: ili2db.adoc
       sidebar_toc_numbers: on
