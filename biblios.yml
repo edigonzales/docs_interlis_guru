@@ -26,7 +26,7 @@ content:
           display_version: v2.1.0
       start_path: docs
       start_page: refhb24_0_vorwort.adoc
-      default_version: v2.1.0
+      default_version: main
       render_mode: single_page
       master_file: master.adoc
       sidebar_toc_numbers: on
@@ -40,7 +40,7 @@ content:
           display_version: v1.0.0
       start_path: docs
       start_page: master.adoc
-      default_version: v1.0.0
+      default_version: main
       render_mode: single_page
       master_file: master.adoc
       sidebar_toc_numbers: on
@@ -51,13 +51,12 @@ content:
           pdf-fontsdir:
             - ./pdf/sogis-frutiger/fonts
             - GEM_FONTS_DIR
+          title-page: true
           toc: true
           toc-title: Inhaltsverzeichnis
           figure-caption: Abbildung
           sectnums: true
           chapter-signifier: false
-
-
 
     - id: ili2db
       display_name: ili2db
@@ -70,7 +69,7 @@ content:
           display_version: v5.2.2
       start_path: docs
       start_page: ili2db.adoc
-      default_version: v5.5.1
+      default_version: release/5.5.1
       render_mode: single_page
       master_file: ili2db.adoc
       sidebar_toc_numbers: on
