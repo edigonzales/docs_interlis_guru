@@ -33,8 +33,8 @@ content:
 
     - id: userhb
       display_name: INTERLIS Benutzerhandbuch
-      #url: https://codeberg.org/edigonzales/doc-interlis-userhb.git
-      url: file:///Users/stefan/sources/doc-interlis-userhb
+      url: https://codeberg.org/edigonzales/doc-interlis-userhb.git
+      #url: file:///Users/stefan/sources/doc-interlis-userhb
       branches:
         - name: main
           display_version: v1.0.0
@@ -44,6 +44,19 @@ content:
       render_mode: single_page
       master_file: master.adoc
       sidebar_toc_numbers: on
+      pdf:
+        enabled: true
+        attributes:
+          pdf-theme: ./pdf/sogis-frutiger/sogis-frutiger-theme.yml
+          pdf-fontsdir:
+            - ./pdf/sogis-frutiger/fonts
+            - GEM_FONTS_DIR
+          toc: true
+          toc-title: Inhaltsverzeichnis
+          figure-caption: Abbildung
+          sectnums: true
+          chapter-signifier: false
+
 
 
     - id: ili2db
