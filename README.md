@@ -16,5 +16,12 @@ java -jar /Users/stefan/sources/thoth/thoth-biblios/build/libs/thoth-biblios-0.0
 ```
 java -jar /Users/stefan/sources/thoth/thoth-biblios/build/libs/thoth-biblios-0.0.1-SNAPSHOT-all.jar build \
 --config ./biblios.yml \
---pdf 
+--format pdf 
+```
+
+```
+java -jar /Users/stefan/sources/thoth/thoth-biblios/build/libs/thoth-biblios-0.0.1-SNAPSHOT-all.jar build \
+--config ./biblios.yml \
+--format pdf \
+--pdf-version userhb/main
 ```
