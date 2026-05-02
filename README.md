@@ -25,3 +25,10 @@ java -jar /Users/stefan/sources/thoth/thoth-biblios/build/libs/thoth-biblios-0.0
 --format pdf \
 --pdf-version userhb/main
 ```
+
+```
+java -jar /Users/stefan/sources/thoth/thoth-biblios/build/libs/thoth-biblios-0.0.1-SNAPSHOT-all.jar build \
+--config ./biblios.yml \
+--format docx \
+--docx-version userhb/main
+```

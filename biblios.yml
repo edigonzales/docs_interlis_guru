@@ -46,6 +46,12 @@ content:
       master_file: master.adoc
       sidebar_toc_numbers: on
       revnumber: true
+      docx:
+        enabled: true
+        features:
+            title_page: true
+            toc: true
+            change_log: false
       pdf:
         enabled: true
         attributes:
