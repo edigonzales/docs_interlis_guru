@@ -2,10 +2,13 @@ name: Build Biblios Site
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
   build-site:
-    runs-on: ubuntu-latest
+    runs-on: codeberg-small
 
     steps:
       - name: Checkout repository
