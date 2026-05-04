@@ -20,8 +20,8 @@ content:
   sources:
     - id: refhb
       display_name: INTERLIS Referenzhandbuch
-      url: https://codeberg.org/edigonzales/doc-interlis-refhb24.git
-      #url: file:///Users/stefan/sources/doc-interlis-refhb24
+      #url: https://codeberg.org/edigonzales/doc-interlis-refhb24.git
+      url: file:///Users/stefan/sources/doc-interlis-refhb24
       branches:
         - name: main
           display_version: v2.1.0
@@ -34,8 +34,8 @@ content:
 
     - id: userhb
       display_name: INTERLIS Benutzerhandbuch
-      url: https://codeberg.org/edigonzales/doc-interlis-userhb.git
-      #url: file:///Users/stefan/sources/doc-interlis-userhb
+      #url: https://codeberg.org/edigonzales/doc-interlis-userhb.git
+      url: file:///Users/stefan/sources/doc-interlis-userhb
       branches:
         - name: main
           display_version: v1.0.0
@@ -71,8 +71,8 @@ content:
 
     - id: ili2db
       display_name: ili2db
-      url: https://codeberg.org/edigonzales/doc-interlis-ili2db.git
-      #url: file:///Users/stefan/sources/doc-interlis-ili2db
+      #url: https://codeberg.org/edigonzales/doc-interlis-ili2db.git
+      url: file:///Users/stefan/sources/doc-interlis-ili2db
       branches:
         - name: release/5.5.1
           display_version: v5.5.1
