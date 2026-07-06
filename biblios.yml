@@ -87,8 +87,8 @@ content:
 
     - id: ilitransformer
       display_name: INTERLIS Transformer
-      #url: https://github.com/edigonzales/ilitransformer.git
-      url: file:///Users/stefan/sources/ilitransformer
+      url: https://github.com/edigonzales/ilitransformer.git
+      #url: file:///Users/stefan/sources/ilitransformer
       branches:
         - name: main
           display_version: main
