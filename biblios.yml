@@ -85,3 +85,16 @@ content:
       master_file: ili2db.adoc
       sidebar_toc_numbers: on
 
+    - id: ilitransformer
+      display_name: INTERLIS Transformer
+      #url: https://github.com/edigonzales/ilitransformer.git
+      url: file:///Users/stefan/sources/ilitransformer
+      branches:
+        - name: main
+          display_version: main
+      start_path: docs/biblios/reference
+      default_version: main
+      render_mode: single_page
+      master_file: master.adoc
+      revnumber: true
+
