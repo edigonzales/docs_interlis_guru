@@ -54,38 +54,29 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl -fL "${{ steps.snapshot.outputs.jar_url }}" -o "${{ steps.snapshot.outputs.jar_name }}"
+
+          curl -fL \
+            "${{ steps.snapshot.outputs.jar_url }}" \
+            -o "${{ steps.snapshot.outputs.jar_name }}"
+
           ls -lh "${{ steps.snapshot.outputs.jar_name }}"
 
       - name: Build HTML documentation site
         shell: bash
         run: |
           set -euo pipefail
-          java -jar "${{ steps.snapshot.outputs.jar_name }}" build --config ./biblios.yml
+
+          java -jar "${{ steps.snapshot.outputs.jar_name }}" \
+            build \
+            --config ./biblios.yml
+
           test -d ./site
           test -f ./site/index.html
 
-      - name: Add custom domain
-        shell: bash
-        run: |
-          set -euo pipefail
-          echo "docs.interlis.guru" > ./site/.domains
-          cat ./site/.domains
-
-      - name: Deploy to pages branch
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          cd ./site
-
-          git init
-          git config user.name "Forgejo Actions"
-          git config user.email "actions@codeberg.org"
-          git checkout -b pages
-
-          git add .
-          git commit -m "Deploy biblios site"
-
-          git remote add origin "https://codeberg.org/${{ forge.repository }}.git"
-          git push --force "https://${{ forge.actor }}:${{ secrets.DEPLOY_TOKEN }}@codeberg.org/${{ forge.repository }}.git" pages:pages
+      - name: Deploy to Codeberg Pages
+        uses: https://codeberg.org/git-pages/action@v2
+        with:
+          site: https://docs.interlis.guru/
+          server: codeberg.page
+          token: ${{ forge.token }}
+          source: site/
