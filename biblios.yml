@@ -39,6 +39,8 @@ content:
       branches:
         - name: main
           display_version: v1.0.0
+        - name: p1-interlis24-migration
+          display_version: INTERLIS 2.4 (Entwurf)
       start_path: docs
       start_page: master.adoc
       default_version: main
