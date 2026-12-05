@@ -1,0 +1,97 @@
+site:
+  title: INTERLIS-Dokumentation
+  url: https://docs.interlis.guru
+  logo: ililogo.png
+  default_language: de
+
+output:
+  dir: ./site-local
+  clean: true
+
+ui:
+  sidebar_toc_depth: 3
+  content_toc: off
+
+pdf:
+  enabled: false
+
+content:
+  sources:
+    - id: refhb
+      display_name: INTERLIS Referenzhandbuch
+      url: https://codeberg.org/edigonzales/doc-interlis-refhb24.git
+      branches:
+        - name: main
+          display_version: v2.1.0
+      start_path: docs
+      start_page: refhb24_0_vorwort.adoc
+      default_version: main
+      render_mode: single_page
+      master_file: master.adoc
+      sidebar_toc_numbers: on
+
+    - id: userhb
+      display_name: INTERLIS Benutzerhandbuch
+      url: ../doc-interlis-userhb
+      branches:
+        - name: ili23
+          display_version: INTERLIS 2.3
+        - name: ili24
+          display_version: INTERLIS 2.4 (Entwurf)
+      start_path: docs
+      start_page: master.adoc
+      default_version: ili23
+      render_mode: single_page
+      master_file: master.adoc
+      sidebar_toc_numbers: on
+      revnumber: true
+      docx:
+        enabled: false
+        features:
+            title_page: true
+            toc: true
+            change_log: false
+      pdf:
+        enabled: false
+        attributes:
+          pdf-theme: ./pdf/sogis-frutiger/sogis-frutiger-theme.yml
+          pdf-fontsdir:
+            - ./pdf/sogis-frutiger/fonts
+            - GEM_FONTS_DIR
+          source-highlighter: rouge
+          rouge-style: github
+          icons: font
+          icon-set: fas
+          title-page: true
+          toc: true
+          toc-title: Inhaltsverzeichnis
+          sectnums: true
+          chapter-signifier: false
+
+    - id: ili2db
+      display_name: ili2db
+      url: https://codeberg.org/edigonzales/doc-interlis-ili2db.git
+      branches:
+        - name: release/5.5.1
+          display_version: v5.5.1
+        - name: release/5.2.2
+          display_version: v5.2.2
+      start_path: docs
+      start_page: ili2db.adoc
+      default_version: release/5.5.1
+      render_mode: single_page
+      master_file: ili2db.adoc
+      sidebar_toc_numbers: on
+
+    - id: ilitransformer
+      display_name: INTERLIS Transformer
+      url: https://github.com/edigonzales/ilitransformer.git
+      branches:
+        - name: main
+          display_version: main
+      start_path: docs/biblios/reference
+      default_version: main
+      render_mode: single_page
+      master_file: master.adoc
+      revnumber: true
+
