@@ -48,6 +48,8 @@ for (const file of [
   "lab/edit.js",
   "lab/cardinality.js",
   "lab/wind.js",
+  "lab/scene.js",
+  "lab/lab.js",
 ]) {
   if (!files.get(file)?.length) throw Error("Missing " + file);
 }
