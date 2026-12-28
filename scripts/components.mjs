@@ -13,7 +13,7 @@ const files = new Map();
 for (const [name, dir] of Object.entries(folders)) {
   const info = JSON.parse(readFileSync(join(dir, "component.json")));
   if (
-    info.version !== (name === "lab" ? "2.0.0" : "1.0.0") ||
+    info.version !== (name === "lab" ? "2.1.0" : "1.0.0") ||
     info.name !== name ||
     info.api !== 1 ||
     info.protocol !== "interlis.compiler/3.1"
@@ -38,7 +38,7 @@ for (const [name, dir] of Object.entries(folders)) {
 for (const file of [
   "runtime/compiler-service.js", "runtime/compiler-client.js", "runtime/worker.js",
   "runtime/interlis-compiler.wasm", "runtime/interlis-compiler.wasm-runtime.js",
-  "runtime/LICENSE", "lab/LICENSE", "lab/compiler.js", "lab/edit.js"
+  "runtime/LICENSE", "lab/LICENSE", "lab/compiler.js", "lab/edit.js", "lab/cardinality.js"
 ]) {
   if (!files.get(file)?.length) throw Error("Missing " + file);
 }
@@ -67,6 +67,9 @@ writeFileSync(
   resolve(target, "web-components.yml"),
   `root: components
 elements:
+  interlis-cardinality:
+    module: ${id}/lab/cardinality.js
+    assets: [${id}/lab]
   interlis-lab:
     module: ${id}/lab/register.js
     files: [src]
