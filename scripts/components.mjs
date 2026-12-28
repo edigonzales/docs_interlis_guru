@@ -13,7 +13,7 @@ const files = new Map();
 for (const [name, dir] of Object.entries(folders)) {
   const info = JSON.parse(readFileSync(join(dir, "component.json")));
   if (
-    info.version !== (name === "lab" ? "2.1.0" : "1.0.0") ||
+    info.version !== (name === "lab" ? "2.1.0" : name === "diagram" ? "1.1.0" : "1.0.0") ||
     info.name !== name ||
     info.api !== 1 ||
     info.protocol !== "interlis.compiler/3.1"
@@ -54,6 +54,17 @@ ${fn}({loadCompiler:()=>import('../runtime/compiler-service.js')})
 `),
   );
 }
+// Each projection follows its own Lab in the book. The named slot moves it
+// inside the disclosure without coupling either component to a specific peer.
+files.set("diagram/register.js", Buffer.concat([files.get("diagram/register.js"),Buffer.from(`
+for (const view of document.querySelectorAll('interlis-diagram[data-mode="projection"]')) {
+ const lab=view.previousElementSibling
+ if(!lab?.matches("interlis-lab")) continue
+ view.slot="projection"
+ lab.append(view)
+ lab.addEventListener("lab-projection",event=>{view.projection=event.detail.graph})
+}
+`)]))
 const hash = createHash("sha256");
 for (const [path, data] of files)
   hash.update(path + "\0" + data.length + "\0").update(data);
