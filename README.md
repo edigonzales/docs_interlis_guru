@@ -6,14 +6,19 @@ INTERLIS-2.4-Migration bearbeitet und nach Prüfung committed.
 
 ## Lokale Vorschau
 
-Die drei Repositories `docs_interlis_guru`, `doc-interlis-userhb` und `thoth`
-liegen nebeneinander. Das Biblios-JAR wird bei Bedarf in `thoth` mit
-`./gradlew :thoth-biblios:build` gebaut.
+Für die Entwicklung liegen Handbuch, Portal, Thoth, interlis-web und
+interlis-lab-web-component nebeneinander. Java 25 und Node 24 verwenden.
+Nach dem ersten Checkout die Browserdistribution bauen und die npm-Abhängigkeiten
+des Labs installieren. Bei Änderungen an den Komponenten `./scripts/prepare-local.sh`
+erneut ausführen. Änderungen am Handbuch erkennt der laufende Server.
 
 Aus `docs_interlis_guru` starten:
 
 ```sh
 git -C ../doc-interlis-userhb switch ili24
+(cd ../interlis-web && npm ci --prefix interlis-wasm-teavm && ./gradlew "-PnodeExecutable=$(command -v node)" prepareBrowserHarness)
+(cd ../interlis-lab-web-component && npm ci)
+./scripts/prepare-local.sh
 if [ ! -d .thoth/cache-local/repos/userhb/.git ]; then
   git clone "$(cd ../doc-interlis-userhb && pwd)" \
     .thoth/cache-local/repos/userhb
@@ -60,3 +65,36 @@ java -jar "$BIBLIOS_JAR" build --config biblios.yml
 java -jar "$BIBLIOS_JAR" build --config biblios.yml --format pdf --pdf-version userhb/ili23
 java -jar "$BIBLIOS_JAR" build --config biblios.yml --format docx --docx-version userhb/ili23
 ```
+
+## Auslieferung der Komponenten
+
+Die Registrierung in `web-components.yml` und die Distribution unter
+`components/` entstehen vor dem Website-Build. Das JAR kennt das Aufgabenformat
+nicht. Die Website prüft die JSON-Dateien vor dem Build mit dem Lab-Prüfbefehl.
+Den Abgleich mit den Originalmodellen beschreibt die Handbuch-README.
+
+Für die Freigabe nach der lokalen Vorbereitung und den Browserproben ausführen.
+
+```sh
+python3 scripts/release.py ../interlis-lab-web-component ../thoth/thoth-biblios/build/libs
+cp components.lock.json ../learn_interlis_guru/
+```
+
+Das Archiv unter `build/releases/` enthält das getestete Biblios-JAR, die
+Prüfskripte und Browserdateien samt Lizenzen. Die Sperrdatei hält Versionen und
+SHA-256-Prüfsummen fest. Das Archiv vor dem Deployment beider Websites unter
+dem ausgegebenen Dateinamen dauerhaft bereitstellen und in beiden CI-Projekten
+`COMPONENT_RELEASE_BASE` auf das HTTPS-Verzeichnis setzen. Die Sperrdateien
+gemeinsam aktualisieren. Die Websites brauchen dann keine lokalen Werkzeugquellen.
+
+```sh
+./scripts/install.sh /pfad/zum/archiv.tar.gz
+java -jar build/biblios.jar build --config biblios.yml
+```
+
+Ohne Argument lädt der Installer das gesperrte Archiv aus der konfigurierten
+Ablage. Der Browser benötigt nur die fertige statische Website.
+Bei einem Rückwechsel die vorherige Website vollständig wiederherstellen.
+Für einen Neubau von P2 gehören Portal fad0af1, Handbuch 5373c40, Lernseiten
+7da9478, Thoth 3bbdd92, Lab d4cac8e und interlis-web 477cd34 zusammen.
+Server und Publikationspakete mit demselben Katalogformat verwenden.
