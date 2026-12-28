@@ -13,7 +13,8 @@ const files = new Map();
 for (const [name, dir] of Object.entries(folders)) {
   const info = JSON.parse(readFileSync(join(dir, "component.json")));
   if (
-    info.version !== (name === "lab" ? "2.1.0" : name === "diagram" ? "1.1.0" : "1.0.0") ||
+    info.version !==
+      (name === "lab" ? "2.1.0" : name === "diagram" ? "1.1.0" : "1.0.0") ||
     info.name !== name ||
     info.api !== 1 ||
     info.protocol !== "interlis.compiler/3.1"
@@ -36,9 +37,17 @@ for (const [name, dir] of Object.entries(folders)) {
   collect();
 }
 for (const file of [
-  "runtime/compiler-service.js", "runtime/compiler-client.js", "runtime/worker.js",
-  "runtime/interlis-compiler.wasm", "runtime/interlis-compiler.wasm-runtime.js",
-  "runtime/LICENSE", "lab/LICENSE", "lab/compiler.js", "lab/edit.js", "lab/cardinality.js"
+  "runtime/compiler-service.js",
+  "runtime/compiler-client.js",
+  "runtime/worker.js",
+  "runtime/interlis-compiler.wasm",
+  "runtime/interlis-compiler.wasm-runtime.js",
+  "runtime/LICENSE",
+  "lab/LICENSE",
+  "lab/compiler.js",
+  "lab/edit.js",
+  "lab/cardinality.js",
+  "lab/wind.js",
 ]) {
   if (!files.get(file)?.length) throw Error("Missing " + file);
 }
@@ -56,7 +65,11 @@ ${fn}({loadCompiler:()=>import('../runtime/compiler-service.js')})
 }
 // Each projection follows its own Lab in the book. The named slot moves it
 // inside the disclosure without coupling either component to a specific peer.
-files.set("diagram/register.js", Buffer.concat([files.get("diagram/register.js"),Buffer.from(`
+files.set(
+  "diagram/register.js",
+  Buffer.concat([
+    files.get("diagram/register.js"),
+    Buffer.from(`
 for (const view of document.querySelectorAll('interlis-diagram[data-mode="projection"]')) {
  const lab=view.previousElementSibling
  if(!lab?.matches("interlis-lab")) continue
@@ -64,7 +77,9 @@ for (const view of document.querySelectorAll('interlis-diagram[data-mode="projec
  lab.append(view)
  lab.addEventListener("lab-projection",event=>{view.projection=event.detail.graph})
 }
-`)]))
+`),
+  ]),
+);
 const hash = createHash("sha256");
 for (const [path, data] of files)
   hash.update(path + "\0" + data.length + "\0").update(data);
@@ -78,6 +93,9 @@ writeFileSync(
   resolve(target, "web-components.yml"),
   `root: components
 elements:
+  interlis-wind:
+    module: ${id}/lab/wind.js
+    assets: [${id}/lab]
   interlis-cardinality:
     module: ${id}/lab/cardinality.js
     assets: [${id}/lab]

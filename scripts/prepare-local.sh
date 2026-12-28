@@ -8,6 +8,7 @@ web="$root/interlis-web"
 (cd "$web" && node components/package.mjs)
 (cd "$lab" && npm run build)
 if [ "$site" = "$PWD" ]; then
+  node scripts/check-handbook.mjs "$root/doc-interlis-userhb"
   node "$lab/scripts/check-lessons.mjs" "$root"/doc-interlis-userhb/docs/labs/*/lab.json
 else
   for lesson in "$site"/docs-src/labs/*.json; do

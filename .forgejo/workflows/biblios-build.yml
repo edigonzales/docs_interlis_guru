@@ -31,6 +31,7 @@ jobs:
           set -eu
           ./scripts/install.sh
           git clone --depth 1 --branch ili24 https://codeberg.org/edigonzales/doc-interlis-userhb.git build/handbook
+          node scripts/check-handbook.mjs build/handbook
           node build/check-lessons.mjs build/handbook/docs/labs/*/lab.json
       - name: Build HTML documentation site
         shell: bash
