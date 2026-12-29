@@ -6,32 +6,14 @@ INTERLIS-2.4-Migration bearbeitet und nach Prüfung committed.
 
 ## Lokale Vorschau
 
-Für die Entwicklung liegen Handbuch, Portal, Thoth, interlis-web und
-interlis-lab-web-component nebeneinander. Java 25 und Node 24 verwenden.
-Nach dem ersten Checkout die Browserdistribution bauen und die npm-Abhängigkeiten
-des Labs installieren. Bei Änderungen an den Komponenten `./scripts/prepare-local.sh`
-erneut ausführen. Änderungen am Handbuch erkennt der laufende Server.
-
-Aus `docs_interlis_guru` starten:
+Für die Vorschau genügen das Portal und das benachbarte Handbuch,
+Java 25, Python ab 3.9 und curl. Im Portalverzeichnis ausführen.
 
 ```sh
 git -C ../doc-interlis-userhb switch ili24
-(cd ../interlis-web && npm ci --prefix interlis-wasm-teavm && ./gradlew "-PnodeExecutable=$(command -v node)" prepareBrowserHarness)
-(cd ../interlis-lab-web-component && npm ci)
-./scripts/prepare-local.sh
-if [ ! -d .thoth/cache-local/repos/userhb/.git ]; then
-  git clone "$(cd ../doc-interlis-userhb && pwd)" \
-    .thoth/cache-local/repos/userhb
-fi
-set -- ../thoth/thoth-biblios/build/libs/*-all.jar
-if [ "$#" -ne 1 ] || [ ! -f "$1" ]; then
-  echo "Genau ein gebautes Biblios-JAR wird benötigt." >&2
-else
-  java -Dthoth.work.dir=.thoth/cache-local -jar "$1" serve \
-    --config biblios.local.yml \
-    --use-local-working-tree \
-    --port 8091
-fi
+./scripts/install.sh
+java -Dthoth.work.dir=.thoth/cache-local -jar build/biblios.jar serve \
+  --config biblios.local.yml --use-local-working-tree --port 8091
 ```
 
 - [INTERLIS 2.4 (Entwurf)](http://localhost:8091/userhb/ili24/)
@@ -43,11 +25,6 @@ generiert Biblios die Vorschau automatisch neu. Für `ili23` verwendet es
 den committed Stand des lokalen Git-Branches. Andere Dokumentationen werden
 aus ihren Remote-Repositories geladen.
 
-Der Aufruf initialisiert den Handbuch-Cache einmalig mit einem absoluten
-lokalen Pfad. Die verwendete Biblios-Version kann relative lokale URLs beim
-erstmaligen Git-Klonen nicht selbst auflösen. Die Source in der YAML bleibt
-relativ zum Konfigurationsverzeichnis.
-
 Der separate Git-Cache liegt unter `.thoth/cache-local/`, damit lokale und
 Remote-Quellen unabhängig aufgelöst werden. Die lokale HTML-Ausgabe liegt
 unter `site-local/`. PDF und DOCX sind in
@@ -57,8 +34,8 @@ Ist Port 8091 belegt, im Aufruf einen freien Port einsetzen.
 ## Handbuch lokal exportieren
 
 Die lokalen Exporte benötigen Java 25, Python ab 3.9 und den aktuellen
-Biblios-Build mit den Word-Formatvorlagen. Das bisherige Portalpaket
-enthält diese Erweiterungen noch nicht. Im Portalverzeichnis ausführen.
+Biblios-Build mit den Word-Formatvorlagen. Standard ist das mit
+`./scripts/install.sh` geladene JAR. Für einen lokalen Thoth-Build ausführen.
 
 ```sh
 (cd ../thoth && ./gradlew :thoth-biblios:fatJar)
@@ -134,45 +111,31 @@ Word-Prüfung deshalb von der frisch erzeugten DOCX-Datei ausgehen.
 
 ## Veröffentlichung und Exporte
 
-`biblios.yml` lädt veröffentlichte Commits von den Remote-Repositories.
-Nach dem Ermitteln der JAR-Datei wie oben können folgende Befehle verwendet
-werden. `BIBLIOS_JAR` bezeichnet den Pfad zur tatsächlich gebauten Datei.
+Der manuell gestartete Forgejo-Workflow «Build Biblios Site» lädt das
+aktuelle ausführbare Biblios-JAR direkt aus den
+[Maven-Metadaten](https://jars.interlis.guru/snapshots/guru/interlis/thoth-biblios/0.0.1-SNAPSHOT/maven-metadata.xml).
+Der Installer vergleicht die SHA-256-Prüfsumme mit der Veröffentlichung.
+Vor dem Start prüfen, dass der gewünschte Thoth-Build publiziert wurde.
+Die Versionswahl erfolgt organisatorisch. Das Portal benötigt weder ein
+Komponentenarchiv noch eine Sperrdatei. Die Lernseite wird separat betrieben.
+
+Für einen vollständigen Test in einem frischen Checkout mit Java 25, Node 24
+und Python 3.12 in einer virtuellen Umgebung ausführen.
 
 ```sh
-java -jar "$BIBLIOS_JAR" build --config biblios.yml
-java -jar "$BIBLIOS_JAR" build --config biblios.yml --format pdf --pdf-version userhb/ili23
-java -jar "$BIBLIOS_JAR" build --config biblios.yml --format docx --docx-version userhb/ili23
+./scripts/install.sh
+git clone --branch ili24 https://codeberg.org/edigonzales/doc-interlis-userhb.git build/handbook
+git -C build/handbook branch ili23 origin/ili23
+./scripts/build-site.sh
+python3 -m pip install --only-binary=:all: pymupdf==1.26.5
+python3 scripts/check-downloads.py site
 ```
 
-## Auslieferung der Komponenten
-
-Die Registrierung in `web-components.yml` und die Distribution unter
-`components/` entstehen vor dem Website-Build. Das JAR kennt das Aufgabenformat
-nicht. Das Portal prüft mit `scripts/check-handbook.mjs` die statischen Handbuchquellen.
-Die Lernseite prüft ihre eigenen Aufgaben mit dem Lab-Prüfbefehl.
-
-Für die Freigabe nach der lokalen Vorbereitung und den Browserproben ausführen.
-
-```sh
-python3 scripts/release.py ../interlis-lab-web-component ../thoth/thoth-biblios/build/libs
-cp components.lock.json ../learn_interlis_guru/
-```
-
-Das Archiv unter `build/releases/` enthält das getestete Biblios-JAR, die
-Prüfskripte und Browserdateien samt Lizenzen. Die Sperrdatei hält Versionen und
-SHA-256-Prüfsummen fest. Das Archiv vor dem Deployment beider Websites unter
-dem ausgegebenen Dateinamen dauerhaft bereitstellen und in beiden CI-Projekten
-`COMPONENT_RELEASE_BASE` auf das HTTPS-Verzeichnis setzen. Die Sperrdateien
-gemeinsam aktualisieren. Die Websites brauchen dann keine lokalen Werkzeugquellen.
-
-```sh
-./scripts/install.sh /pfad/zum/archiv.tar.gz
-java -jar build/biblios.jar build --config biblios.yml
-```
-
-Ohne Argument lädt der Installer das gesperrte Archiv aus der konfigurierten
-Ablage. Der Browser benötigt nur die fertige statische Website.
-Bei einem Rückwechsel die vorherige Website vollständig wiederherstellen.
-Für einen Neubau von P2 gehören Portal fad0af1, Handbuch 5373c40, Lernseiten
-7da9478, Thoth 3bbdd92, Lab d4cac8e und interlis-web 477cd34 zusammen.
-Server und Publikationspakete mit demselben Katalogformat verwenden.
+Der Build erzeugt HTML für alle Quellen sowie PDF und DOCX ausschliesslich
+für `userhb/ili23` und `userhb/ili24`. Beide Branches kommen aus demselben
+Klon. Die Prüfung vergleicht Downloadlinks, Titelseiten, Autoren und
+PDF-Revisionsangaben mit diesem Stand. Bei einem Fehler vor dem Deployment
+bleibt das bisherige Portal online. Nach dem Deployment dieselbe Prüfung
+mit `python3 scripts/check-downloads.py https://docs.interlis.guru` ausführen.
+Bei einem bestätigten Auslieferungsfehler die letzte funktionierende
+Portalausgabe über Codeberg Pages erneut bereitstellen.
