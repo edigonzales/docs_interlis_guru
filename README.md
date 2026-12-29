@@ -87,11 +87,45 @@ und dem Handbuchstand `4da7ce3` scheiterten beide Erstläufe.
   jetzt die Vorlage unter `pdf/userhb/` mit textlichen Hinweisen und Randlinie.
   Sie basiert auf dem IQL-Theme aus `interlis-explorer/docs/iql/pdf/`.
   Die Schriftlizenzen liegen neben den Schriften.
-- DOCX bricht im `DocxAstNormalizer` mit `Unsupported DOCX AST context: floating_title`
-  ab. Das Vorwort enthält solche freistehenden Überschriften, zum Beispiel
-  «Originalausgabe». Der Fehler nennt keine Quellzeile. Weitere Inhalte wie
-  die Abbildungsgruppen lassen sich erst nach Behebung dieses Fehlers im
-  vollständigen Word-Dokument prüfen.
+- DOCX brach früher bei der ersten freistehenden Überschrift ab. Der lokale
+  Biblios-Build unterstützt diese Überschriften und gruppierte Abbildungen.
+
+### Word-Ausgabe für INTERLIS 2.4
+
+Bis zur Aktualisierung des Portalpakets den lokalen Build verwenden.
+
+```sh
+(cd ../thoth && ./gradlew :thoth-biblios:fatJar)
+set -- ../thoth/thoth-biblios/build/libs/*-all.jar
+BIBLIOS_JAR="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")" ./scripts/export-handbook.sh docx
+```
+
+Die [Word-Vorlage](docx/userhb.docx) enthält die Absatz- und Tabellenformate
+sowie die Fusszeile. Sie verwendet Georgia, Arial und Courier New. Die
+Formatvorlagen in der Referenzdatei bearbeiten und ihre IDs beibehalten.
+Biblios ersetzt den Dokumentinhalt beim Export. Das Inhaltsverzeichnis zeigt
+zunächst anklickbare Kapitel und Unterkapitel. Nach der Feldaktualisierung
+berechnet das Office-Programm die Seitenzahlen.
+
+**Prüfstand der Ausgabe mit Handbuchstand `8fbd249`**
+
+Alle 138 Überschriften und 68 Legenden wurden mit den eingebundenen Quellen
+und der PDF-Ausgabe abgeglichen. Die 68 Abbildungsanker sind vorhanden.
+Die Tabellen 7–10, die Kombination aus Diagramm und Code in 26–28,
+die drei Karten in 36 und das XML in 67 bleiben bearbeitbar bzw. einzeln
+auswählbar. Die Bilder 33 und 42 verwenden wegen der SVG-Beschneidung
+in Nextcloud Office ausschliesslich die hochauflösende PNG-Darstellung.
+
+**Offene Prüfung in Microsoft Word**
+
+Auf einer Kopie vor Abbildung 36 eine zusätzliche nummerierte Abbildung
+einfügen und einen Querverweis auf die drei Karten anlegen. Im Original
+gibt es keinen solchen Verweis. Alle Felder und das Inhaltsverzeichnis
+aktualisieren, speichern und erneut öffnen. Die Legende und der Verweis
+müssen beide «Abbildung 37» zeigen. In Nextcloud Office wurde die Legende
+zu 37 und das Inhaltsverzeichnis erhielt Seitenzahlen. Der Testverweis
+blieb auch nach erneutem Öffnen und Aktualisieren bei 36. Für die
+Word-Prüfung deshalb von der frisch erzeugten DOCX-Datei ausgehen.
 
 ## Veröffentlichung und Exporte
 

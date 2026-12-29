@@ -49,6 +49,7 @@ content:
       sidebar_toc_numbers: on
       revnumber: true
       docx:
+        reference_doc: ./docx/userhb.docx
         enabled: true
         features:
             title_page: true
