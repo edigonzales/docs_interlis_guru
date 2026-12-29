@@ -70,8 +70,8 @@ java -jar "$BIBLIOS_JAR" build --config biblios.yml --format docx --docx-version
 
 Die Registrierung in `web-components.yml` und die Distribution unter
 `components/` entstehen vor dem Website-Build. Das JAR kennt das Aufgabenformat
-nicht. Die Website prüft die JSON-Dateien vor dem Build mit dem Lab-Prüfbefehl.
-Den Abgleich mit den Originalmodellen beschreibt die Handbuch-README.
+nicht. Das Portal prüft mit `scripts/check-handbook.mjs` die statischen Handbuchquellen.
+Die Lernseite prüft ihre eigenen Aufgaben mit dem Lab-Prüfbefehl.
 
 Für die Freigabe nach der lokalen Vorbereitung und den Browserproben ausführen.
 

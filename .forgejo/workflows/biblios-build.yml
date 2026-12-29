@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Install verified release and check lessons
+      - name: Install verified release and check handbook
         env:
           COMPONENT_RELEASE_BASE: ${{ vars.COMPONENT_RELEASE_BASE }}
         run: |
@@ -32,7 +32,6 @@ jobs:
           ./scripts/install.sh
           git clone --depth 1 --branch ili24 https://codeberg.org/edigonzales/doc-interlis-userhb.git build/handbook
           node scripts/check-handbook.mjs build/handbook
-          node build/check-lessons.mjs build/handbook/docs/labs/*/lab.json
       - name: Build HTML documentation site
         shell: bash
         run: |
