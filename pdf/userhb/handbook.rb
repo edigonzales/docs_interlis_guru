@@ -43,7 +43,7 @@ module HandbookPDF
         end
       end
       pad_box [3, 0, 3, 13], node do
-        font('Source Sans 3', style: :bold, size: 10) { text label, color: color } if label
+        font('Source Sans 3', style: :bold, size: @theme.base_font_size) { text label, color: color } if label
         traverse node
       end
     end
