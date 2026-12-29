@@ -68,6 +68,26 @@ Die Fassung 2.3 behält ihre 67 Rasterbilder, die 16 Tipps und die
 ursprünglichen Autorenangaben. Das XML-Beispiel zählt als Abbildung 67.
 Die drei Karten in 2.4 entsprechen einem einzelnen Rasterbild in 2.3.
 
+### Schrift und Massstab im Handbuch-PDF prüfen
+
+Beide Versionen verwenden JetBrains Mono für Inline-Code und Codeblöcke.
+Die Vorlage unter `pdf/userhb/` bringt die Schriften mit. In der Ausgabe
+2.4 verwenden auch die Attribute in den UML-Diagrammen JetBrains Mono.
+Die Rasterbilder der Ausgabe 2.3 behalten ihre ursprüngliche Beschriftung.
+
+Für die Prüfung mit lokalen Änderungen in 2.4 die Exporte einzeln bauen.
+Die Prüfung benötigt PyMuPDF wie die Downloadprüfung im Build.
+
+```sh
+./scripts/export-handbook.sh pdf ili23
+./scripts/export-handbook.sh pdf ili24
+python3 scripts/check-handbook-pdf.py
+```
+
+Die Prüfung sucht die Abbildungen anhand ihrer Legenden und misst die
+Klassenkästen und Schriften direkt im PDF. So fallen auch Abweichungen
+auf, die erst beim Einbetten der SVGs entstehen.
+
 ### Ausgangsbefund zu INTERLIS 2.4
 
 Mit dem Portalpaket `biblios-b515e10c870ecfcc.tar.gz` (Biblios 0.0.1-SNAPSHOT)

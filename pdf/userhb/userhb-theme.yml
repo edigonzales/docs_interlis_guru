@@ -16,11 +16,11 @@ font:
       normal: SourceSans3-Bold.ttf
     Source Sans 3 Black:
       normal: SourceSans3-Black.ttf
-    DotMatrix Mono:
-      normal: DotMatrixMono-Regular.ttf
-      bold: DotMatrixMono-Bold.ttf
-      italic: DotMatrixMono-Italic.ttf
-      bold_italic: DotMatrixMono-BoldItalic.ttf
+    JetBrains Mono:
+      normal: JetBrainsMono-Regular.ttf
+      bold: JetBrainsMono-Bold.ttf
+      italic: JetBrainsMono-Italic.ttf
+      bold_italic: JetBrainsMono-BoldItalic.ttf
 page:
   size: A4
   layout: portrait
@@ -77,11 +77,11 @@ footnotes:
   font-family: Source Sans 3
   font-size: 8.5
 codespan:
-  font-family: DotMatrix Mono
+  font-family: JetBrains Mono
   font-color: '000000'
   font-size: 8
 code:
-  font-family: DotMatrix Mono
+  font-family: JetBrains Mono
   font-color: '000000'
   font-size: 8
 link:

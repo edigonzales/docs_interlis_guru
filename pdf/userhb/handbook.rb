@@ -5,7 +5,7 @@ module HandbookPDF
   def init_pdf(doc)
     super
     font_families['arial'] = font_families['sans-serif'] = font_families['Source Sans 3']
-    font_families['monospace'] = font_families['DotMatrix Mono']
+    font_families['monospace'] = font_families['JetBrains Mono']
   end
 
   # Only the bold labels in the preface use the heading typeface.
