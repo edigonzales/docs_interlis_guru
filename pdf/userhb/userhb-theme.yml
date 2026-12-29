@@ -115,11 +115,11 @@ role:
 table:
   font-size: 9.5
   head:
-    background-color: 'EAF3F9'
+    background-color: 'F0F0F0'
     font-family: Source Sans 3
     font-style: bold
-  border-color: 'A8C2D3'
-  grid-color: 'C7D8E2'
+  border-color: 'BDBDBD'
+  grid-color: 'D6D6D6'
 prose:
   margin-bottom: 7.5
 conum:
