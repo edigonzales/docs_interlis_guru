@@ -8,6 +8,16 @@ module HandbookPDF
     font_families['monospace'] = font_families['DotMatrix Mono']
   end
 
+  # Only the bold labels in the preface use the heading typeface.
+  def convert_inline_quoted(node)
+    markup = super
+    if node.type == :strong && node.parent.parent&.context == :section && node.parent.parent.sectname == 'preface'
+      %(<font name="Source Sans 3">#{markup}</font>)
+    else
+      markup
+    end
+  end
+
   def convert_sidebar(node)
     return super unless node.has_role? 'keypoint'
     handbook_rule(node, '4C8FBA')

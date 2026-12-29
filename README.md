@@ -56,12 +56,17 @@ Ist Port 8091 belegt, im Aufruf einen freien Port einsetzen.
 
 ## Handbuch lokal exportieren
 
-Java 25 und das von `scripts/install.sh` installierte `build/biblios.jar` verwenden.
+Java 25, Python ab 3.9 und das von `scripts/install.sh` installierte `build/biblios.jar` verwenden.
 Alternativ mit `BIBLIOS_JAR` einen absoluten Pfad zum gebauten Biblios-JAR angeben.
 Im benachbarten Repository `doc-interlis-userhb` muss `ili24` ausgecheckt sein.
 Die Skriptaufrufe lesen auch uncommittete Änderungen. Sie übernehmen die
 Handbuchoptionen aus `biblios.yml` und ersetzen nur die Quelle durch den
 lokalen Pfad. Die laufende HTML-Vorschau bleibt unabhängig.
+
+Auf dem PDF-Titel stehen das Datum und die kurze Git-ID der letzten Änderung
+unter `docs/` im Handbuch-Repository. Bei lokalen Änderungen erscheint das
+Datum der jüngsten geänderten Datei mit dem Zusatz «lokale Änderungen».
+Die Git-ID bezeichnet in diesem Fall den zugrunde liegenden Commit.
 
 ```sh
 ./scripts/export-handbook.sh pdf

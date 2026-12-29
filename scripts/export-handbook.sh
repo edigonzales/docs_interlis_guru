@@ -13,11 +13,13 @@ fi
 # Keep relative theme and font paths anchored at the portal root.
 config=$(mktemp ./export-handbook.XXXXXXXX)
 trap 'rm -f "$config"' EXIT
-awk -v repo="$repo" '
+stand=$(python3 scripts/handbook-stand.py "$repo")
+awk -v repo="$repo" -v stand="$stand" '
   /^content:/ { content=1; print; next }
   !content || /^  sources:/ { print; next }
   /^    - id:/ { book=($3=="userhb") }
   book && /^      url:/ { print "      url: " repo; next }
+  book && /^          version-label:/ { print "          revdate: " stand }
   book { print }
 ' biblios.yml > "$config"
 out="build/handbook-$format"

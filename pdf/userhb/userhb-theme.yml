@@ -12,6 +12,8 @@ font:
       bold: SourceSans3-Semibold.ttf
       italic: SourceSans3-It.ttf
       bold_italic: SourceSans3-SemiboldIt.ttf
+    Source Sans 3 Black:
+      normal: SourceSans3-Black.ttf
     DotMatrix Mono:
       normal: DotMatrixMono-Regular.ttf
       bold: DotMatrixMono-Bold.ttf
@@ -31,15 +33,19 @@ base:
 title-page:
   align: left
   title:
-    font-family: Source Sans 3
-    font-style: bold
+    font-family: Source Sans 3 Black
+    font-style: normal
     font-size: 26
+    font-color: '000000'
+  authors:
+    font-family: Source Sans 3
+    font-size: 13
     font-color: '000000'
   revision:
     font-family: Source Sans 3
     font-style: normal
     font-size: 12
-    font-color: '434950'
+    font-color: '000000'
     delimiter: "\n"
     margin-top: 12
 toc:
@@ -61,7 +67,7 @@ heading:
   margin-bottom: 3
 caption:
   font-family: Source Sans 3
-  font-style: bold
+  font-style: normal
   font-size: 9
   font-color: '555555'
   align: center
