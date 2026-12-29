@@ -12,6 +12,8 @@ font:
       bold: SourceSans3-Semibold.ttf
       italic: SourceSans3-It.ttf
       bold_italic: SourceSans3-SemiboldIt.ttf
+    Source Sans 3 Bold:
+      normal: SourceSans3-Bold.ttf
     Source Sans 3 Black:
       normal: SourceSans3-Black.ttf
     DotMatrix Mono:
@@ -54,8 +56,8 @@ toc:
   dot-leader:
     font-color: '000000'
 heading:
-  font-family: Source Sans 3
-  font-style: bold
+  font-family: Source Sans 3 Bold
+  font-style: normal
   font-color: '000000'
   h1-font-size: 18
   h2-font-size: 16
@@ -120,5 +122,7 @@ table:
   grid-color: 'C7D8E2'
 prose:
   margin-bottom: 7.5
+conum:
+  font-color: '000000'
 callout-list:
   item-spacing: 2
