@@ -56,27 +56,40 @@ Ist Port 8091 belegt, im Aufruf einen freien Port einsetzen.
 
 ## Handbuch lokal exportieren
 
-Java 25, Python ab 3.9 und das von `scripts/install.sh` installierte `build/biblios.jar` verwenden.
-Alternativ mit `BIBLIOS_JAR` einen absoluten Pfad zum gebauten Biblios-JAR angeben.
-Im benachbarten Repository `doc-interlis-userhb` muss `ili24` ausgecheckt sein.
-Die Skriptaufrufe lesen auch uncommittete Änderungen. Sie übernehmen die
-Handbuchoptionen aus `biblios.yml` und ersetzen nur die Quelle durch den
-lokalen Pfad. Die laufende HTML-Vorschau bleibt unabhängig.
-
-Auf dem PDF-Titel stehen das Datum und die kurze Git-ID der letzten Änderung
-unter `docs/` im Handbuch-Repository. Bei lokalen Änderungen erscheint das
-Datum der jüngsten geänderten Datei mit dem Zusatz «lokale Änderungen».
-Die Git-ID bezeichnet in diesem Fall den zugrunde liegenden Commit.
+Die lokalen Exporte benötigen Java 25, Python ab 3.9 und den aktuellen
+Biblios-Build mit den Word-Formatvorlagen. Das bisherige Portalpaket
+enthält diese Erweiterungen noch nicht. Im Portalverzeichnis ausführen.
 
 ```sh
-./scripts/export-handbook.sh pdf
-./scripts/export-handbook.sh docx
+(cd ../thoth && ./gradlew :thoth-biblios:fatJar)
+set -- ../thoth/thoth-biblios/build/libs/*-all.jar
+export BIBLIOS_JAR="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
+./scripts/export-handbook.sh both all
 ```
 
-Jeder Aufruf leert nur sein eigenes Verzeichnis unter `build/handbook-pdf/`
-oder `build/handbook-docx/`. Darunter liegt bei Erfolg die Datei
-`userhb/ili24/userhb-ili24.pdf` bzw. `userhb/ili24/userhb-ili24.docx`.
-Die Formate nacheinander ausführen, weil sie den Git-Cache `.thoth/export` teilen.
+Der erste Parameter wählt `pdf`, `docx` oder `both`, der zweite `ili23`,
+`ili24` oder `all`. Ohne Parameter entsteht wie bisher das PDF von 2.4.
+
+- `./scripts/export-handbook.sh docx` verwendet den ausgecheckten Branch
+  `ili24` samt lokalen Änderungen im benachbarten `doc-interlis-userhb`.
+- `./scripts/export-handbook.sh both ili23` baut den lokalen Commit von `ili23`.
+- `./scripts/export-handbook.sh both all` baut die beiden lokalen Branches
+  aus temporären Klonen. Beide Branches müssen lokal vorhanden sein.
+  Uncommittete Änderungen im Handbuch bleiben bei diesem Vergleich aussen vor.
+
+Der Arbeitsbranch und die HTML-Vorschau bleiben unverändert. Beide Ausgaben
+verwenden die Vorlagen aus `biblios.yml`. Auf dem PDF-Titel stehen Datum
+und kurze Git-ID der letzten Änderung unter `docs/`. Bei lokalen Änderungen
+an 2.4 erscheint zusätzlich «lokale Änderungen».
+
+Die Dateien liegen unter `build/handbook-<format>/userhb/<branch>/` und
+heissen zum Beispiel `userhb-ili23.pdf` oder `userhb-ili24.docx`. Erst
+wenn alle angeforderten Exporte erfolgreich sind, ersetzt das Skript
+die betreffenden Dateien. Die übrigen Exporte bleiben erhalten.
+
+Die Fassung 2.3 behält ihre 67 Rasterbilder, die 16 Tipps und die
+ursprünglichen Autorenangaben. Das XML-Beispiel zählt als Abbildung 67.
+Die drei Karten in 2.4 entsprechen einem einzelnen Rasterbild in 2.3.
 
 ### Ausgangsbefund zu INTERLIS 2.4
 
@@ -91,14 +104,6 @@ und dem Handbuchstand `4da7ce3` scheiterten beide Erstläufe.
   Biblios-Build unterstützt diese Überschriften und gruppierte Abbildungen.
 
 ### Word-Ausgabe für INTERLIS 2.4
-
-Bis zur Aktualisierung des Portalpakets den lokalen Build verwenden.
-
-```sh
-(cd ../thoth && ./gradlew :thoth-biblios:fatJar)
-set -- ../thoth/thoth-biblios/build/libs/*-all.jar
-BIBLIOS_JAR="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")" ./scripts/export-handbook.sh docx
-```
 
 Die [Word-Vorlage](docx/userhb.docx) enthält die Absatz- und Tabellenformate
 sowie die Fusszeile. Sie verwendet Georgia, Arial und Courier New. Die
