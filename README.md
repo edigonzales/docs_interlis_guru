@@ -54,6 +54,40 @@ unter `site-local/`. PDF und DOCX sind in
 dieser Konfiguration deaktiviert. Zum Beenden des Servers `Ctrl+C` drücken.
 Ist Port 8091 belegt, im Aufruf einen freien Port einsetzen.
 
+## Handbuch lokal exportieren
+
+Java 25 und das von `scripts/install.sh` installierte `build/biblios.jar` verwenden.
+Alternativ mit `BIBLIOS_JAR` einen absoluten Pfad zum gebauten Biblios-JAR angeben.
+Im benachbarten Repository `doc-interlis-userhb` muss `ili24` ausgecheckt sein.
+Die Skriptaufrufe lesen auch uncommittete Änderungen. Sie übernehmen die
+Handbuchoptionen aus `biblios.yml` und ersetzen nur die Quelle durch den
+lokalen Pfad. Die laufende HTML-Vorschau bleibt unabhängig.
+
+```sh
+./scripts/export-handbook.sh pdf
+./scripts/export-handbook.sh docx
+```
+
+Jeder Aufruf leert nur sein eigenes Verzeichnis unter `build/handbook-pdf/`
+oder `build/handbook-docx/`. Darunter liegt bei Erfolg die Datei
+`userhb/ili24/userhb-ili24.pdf` bzw. `userhb/ili24/userhb-ili24.docx`.
+Die Formate nacheinander ausführen, weil sie den Git-Cache `.thoth/export` teilen.
+
+### Ausgangsbefund zu INTERLIS 2.4
+
+Mit dem Portalpaket `biblios-b515e10c870ecfcc.tar.gz` (Biblios 0.0.1-SNAPSHOT)
+und dem Handbuchstand `4da7ce3` scheiterten beide Erstläufe.
+
+- PDF brach beim Hinweissymbol `fas-circle-info` ab. Das Handbuch verwendet
+  jetzt die Vorlage unter `pdf/userhb/` mit textlichen Hinweisen und Randlinie.
+  Sie basiert auf dem IQL-Theme aus `interlis-explorer/docs/iql/pdf/`.
+  Die Schriftlizenzen liegen neben den Schriften.
+- DOCX bricht im `DocxAstNormalizer` mit `Unsupported DOCX AST context: floating_title`
+  ab. Das Vorwort enthält solche freistehenden Überschriften, zum Beispiel
+  «Originalausgabe». Der Fehler nennt keine Quellzeile. Weitere Inhalte wie
+  die Abbildungsgruppen lassen sich erst nach Behebung dieses Fehlers im
+  vollständigen Word-Dokument prüfen.
+
 ## Veröffentlichung und Exporte
 
 `biblios.yml` lädt veröffentlichte Commits von den Remote-Repositories.
