@@ -56,15 +56,17 @@ content:
             change_log: false
       pdf:
         enabled: true
+        requires: ./pdf/userhb/handbook.rb
         attributes:
-          pdf-theme: ./pdf/sogis-frutiger/sogis-frutiger-theme.yml
+          pdf-theme: ./pdf/userhb/userhb-theme.yml
           pdf-fontsdir:
-            - ./pdf/sogis-frutiger/fonts
+            - ./pdf/userhb/fonts
             - GEM_FONTS_DIR
           source-highlighter: rouge
           rouge-style: github
-          icons: font
-          icon-set: fas
+          version-label: Ausgabe
+          toclevels: 2
+          sectnumlevels: 3
           title-page: true
           toc: true
           toc-title: Inhaltsverzeichnis
