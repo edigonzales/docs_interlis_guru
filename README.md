@@ -1,8 +1,8 @@
 # docs.interlis.guru
 
-Das Benutzerhandbuch wird in zwei Fassungen veröffentlicht. `ili23` ist die
-Standardversion für INTERLIS 2.3. Auf `ili24` werden die weiteren Phasen der
-INTERLIS-2.4-Migration bearbeitet und nach Prüfung committed.
+Das Portal öffnet standardmässig `ILI 2.4 (Entwurf)` vom Branch `ili24`.
+Die bisherige Fassung `ILI 2.3` bleibt über die Versionsauswahl erreichbar.
+Portaländerungen erfolgen auf `main` in diesem Repository.
 
 ## Lokale Vorschau
 
@@ -76,7 +76,7 @@ Die Vorlage unter `pdf/userhb/` bringt die Schriften mit. In der Ausgabe
 Die Rasterbilder der Ausgabe 2.3 behalten ihre ursprüngliche Beschriftung.
 
 Für die Prüfung mit lokalen Änderungen in 2.4 die Exporte einzeln bauen.
-Die Prüfung benötigt PyMuPDF wie die Downloadprüfung im Build.
+Die Prüfung benötigt PyMuPDF wie die ausführliche lokale Downloadprüfung.
 
 ```sh
 ./scripts/export-handbook.sh pdf ili23
@@ -153,7 +153,9 @@ python3 scripts/check-downloads.py site
 
 Der Build erzeugt HTML für alle Quellen sowie PDF und DOCX ausschliesslich
 für `userhb/ili23` und `userhb/ili24`. Beide Branches kommen aus demselben
-Klon. Die Prüfung vergleicht Downloadlinks, Titelseiten, Autoren und
+Klon. Vor dem Deployment prüft die CI nur, ob die vier Downloads
+verlinkt und die Dateien vorhanden und nicht leer sind.
+Die ausführliche lokale Prüfung vergleicht Downloadlinks, Titelseiten, Autoren und
 PDF-Revisionsangaben mit diesem Stand. Bei einem Fehler vor dem Deployment
 bleibt das bisherige Portal online. Nach dem Deployment dieselbe Prüfung
 mit `python3 scripts/check-downloads.py https://docs.interlis.guru` ausführen.

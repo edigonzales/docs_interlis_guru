@@ -77,3 +77,4 @@ $RECYCLE.BIN/
 /components/
 /web-components.yml
 /build/
+/.biblios.offline.local.yml

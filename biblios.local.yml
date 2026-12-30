@@ -35,12 +35,12 @@ content:
       url: ../doc-interlis-userhb
       branches:
         - name: ili23
-          display_version: INTERLIS 2.3
+          display_version: ILI 2.3
         - name: ili24
-          display_version: INTERLIS 2.4 (Entwurf)
+          display_version: ILI 2.4 (Entwurf)
       start_path: docs
       start_page: master.adoc
-      default_version: ili23
+      default_version: ili24
       render_mode: single_page
       master_file: master.adoc
       sidebar_toc_numbers: on

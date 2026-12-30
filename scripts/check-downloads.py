@@ -40,10 +40,11 @@ def require(condition, message):
 
 
 root = sys.argv[1]
-require(b'href="./userhb/ili23/"' in read("index.html"), "Wrong handbook default")
+require(re.search(rb'<a href="\./userhb/ili24/"\s+class="component-card-default-link"', read("index.html")),
+        "Wrong handbook default")
 for page in ("refhb/main", "ilitransformer/main", "ili2db/release/5.5.1", "ili2db/release/5.2.2"):
     require(read(page + "/index.html"), page)
-for branch, label in (("ili23", "INTERLIS 2.3"), ("ili24", "INTERLIS 2.4 (Entwurf)")):
+for branch, label in (("ili23", "ILI 2.3"), ("ili24", "ILI 2.4 (Entwurf)")):
     folder = f"userhb/{branch}/"
     links = Downloads()
     links.feed(read(folder + "index.html").decode())

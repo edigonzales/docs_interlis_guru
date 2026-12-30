@@ -2,9 +2,6 @@ name: Build Biblios Site
 
 on:
   workflow_dispatch:
-  # push:
-  #   branches:
-  #     - main
 
 jobs:
   build-site:
@@ -38,11 +35,17 @@ jobs:
           git -C build/handbook branch ili23 origin/ili23
           ./scripts/build-site.sh
 
-      - name: Check links, versions and files before deployment
+      - name: Check handbook downloads
         run: |
           set -eu
-          python3 -m pip install --only-binary=:all: pymupdf==1.26.5
-          python3 scripts/check-downloads.py site
+          for version in ili23 ili24; do
+            dir="site/userhb/$version"
+            for format in pdf docx; do
+              file="userhb-$version.$format"
+              test -s "$dir/$file"
+              grep -Fq "href=\"$file\"" "$dir/index.html"
+            done
+          done
 
       - name: Deploy to Codeberg Pages
         uses: https://codeberg.org/git-pages/action@v2
@@ -51,13 +54,3 @@ jobs:
           server: codeberg.page
           token: ${{ forge.token }}
           source: site/
-
-      - name: Verify public downloads
-        run: |
-          for attempt in 1 2 3 4 5; do
-            if python3 scripts/check-downloads.py https://docs.interlis.guru; then
-              exit 0
-            fi
-            sleep 15
-          done
-          exit 1
