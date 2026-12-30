@@ -74,22 +74,6 @@ content:
           sectnums: true
           chapter-signifier: false
 
-    - id: ili2db
-      display_name: ili2db
-      url: https://codeberg.org/edigonzales/doc-interlis-ili2db.git
-      #url: file:///Users/stefan/sources/doc-interlis-ili2db
-      branches:
-        - name: release/5.5.1
-          display_version: v5.5.1
-        - name: release/5.2.2
-          display_version: v5.2.2
-      start_path: docs
-      start_page: ili2db.adoc
-      default_version: release/5.5.1
-      render_mode: single_page
-      master_file: ili2db.adoc
-      sidebar_toc_numbers: on
-
     - id: ilitransformer
       display_name: INTERLIS Transformer
       url: https://github.com/edigonzales/ilitransformer.git

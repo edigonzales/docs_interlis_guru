@@ -171,7 +171,6 @@ https://edigonzales.github.io/docs_interlis_guru/ . Die Domain
 `docs.interlis.guru` bleibt vorerst bei Codeberg.
 
 Biblios lädt das veröffentlichte Thoth-Snapshot-JAR über
-`scripts/install.sh`. Die Handbücher kommen von GitHub. Die Quelle für
-ili2db bleibt bis zu deren Migration auf Codeberg erreichbar. Bei einer
+`scripts/install.sh`. Die Handbücher kommen von GitHub. Bei einer
 späteren Domainumstellung müssen Biblios-URL, Pages-Einstellungen und DNS
 gemeinsam angepasst werden.
