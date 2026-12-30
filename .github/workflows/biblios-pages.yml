@@ -32,7 +32,7 @@ jobs:
         run: ./scripts/install.sh
       - name: Build site
         env:
-          BIBLIOS_SITE_URL: https://edigonzales.github.io/docs_interlis_guru/
+          BIBLIOS_SITE_URL: https://docs.interlis.guru
         run: |
           set -eu
           git clone --branch ili24 https://github.com/edigonzales/doc-interlis-userhb.git build/handbook
