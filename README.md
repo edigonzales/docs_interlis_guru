@@ -64,6 +64,9 @@ heissen zum Beispiel `userhb-ili23.pdf` oder `userhb-ili24.docx`. Erst
 wenn alle angeforderten Exporte erfolgreich sind, ersetzt das Skript
 die betreffenden Dateien. Die übrigen Exporte bleiben erhalten.
 
+Die Titelseiten von PDF und DOCX zeigen in beiden Fassungen keine Autoren.
+Die Autorenangaben im Vorwort bleiben erhalten.
+
 Die Fassung 2.3 behält ihre 67 Rasterbilder, die 16 Tipps und die
 ursprünglichen Autorenangaben. Das XML-Beispiel zählt als Abbildung 67.
 Die drei Karten in 2.4 entsprechen einem einzelnen Rasterbild in 2.3.
@@ -155,7 +158,7 @@ Der Build erzeugt HTML für alle Quellen sowie PDF und DOCX ausschliesslich
 für `userhb/ili23` und `userhb/ili24`. Beide Branches kommen aus demselben
 Klon. Vor dem Deployment prüft die CI nur, ob die vier Downloads
 verlinkt und die Dateien vorhanden und nicht leer sind.
-Die ausführliche lokale Prüfung vergleicht Downloadlinks, Titelseiten, Autoren und
+Die ausführliche lokale Prüfung vergleicht Downloadlinks, Titelseiten und
 PDF-Revisionsangaben mit diesem Stand. Bei einem Fehler vor dem Deployment
 bleibt das bisherige Portal online. Nach dem Deployment dieselbe Prüfung
 mit `python3 scripts/check-downloads.py https://docs.interlis.guru` ausführen.

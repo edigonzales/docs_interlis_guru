@@ -54,7 +54,7 @@ for branch, label in (("ili23", "ILI 2.3"), ("ili24", "ILI 2.4 (Entwurf)")):
     sha = git("log", "-1", "--format=%h", branch, "--", "docs").strip()
     with pymupdf.open(stream=read(folder + pdf_name), filetype="pdf") as pdf:
         cover = pdf[0].get_text()
-        require(all(t in cover for t in (label, author, sha, "INTERLIS Benutzerhandbuch")), cover)
+        require(author not in cover and all(t in cover for t in (label, sha, "INTERLIS Benutzerhandbuch")), cover)
         text = "".join(page.get_text() for page in pdf)
         require(len(re.findall(r"Abbildung\s+\d+\.", text)) >= 68, branch + " PDF figures")
     with ZipFile(BytesIO(read(folder + docx_name))) as docx:
@@ -62,6 +62,6 @@ for branch, label in (("ili23", "ILI 2.3"), ("ili24", "ILI 2.4 (Entwurf)")):
         xml = ElementTree.fromstring(docx.read("word/document.xml"))
         paragraphs = ["".join(t.text or "" for t in p.iterfind(".//{*}t"))
                       for p in xml.iterfind(".//{*}p")]
-        require(paragraphs[:3] == ["INTERLIS Benutzerhandbuch", author, label], str(paragraphs[:3]))
+        require(paragraphs[:2] == ["INTERLIS Benutzerhandbuch", label], str(paragraphs[:3]))
         require(sum(t.startswith("Abbildung ") for t in paragraphs) >= 68, branch + " DOCX figures")
     print(label, sha, *links.links)

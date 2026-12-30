@@ -40,9 +40,7 @@ title-page:
     font-size: 26
     font-color: '000000'
   authors:
-    font-family: Source Sans 3
-    font-size: 13
-    font-color: '000000'
+    display: none
   revision:
     font-family: Source Sans 3
     font-style: normal
