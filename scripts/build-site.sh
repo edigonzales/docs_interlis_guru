@@ -10,7 +10,8 @@ git -C "$repo" worktree add --detach "$repo-ili23" ili23
 trap 'rm "$config"; git -C "$repo" worktree remove "$repo-ili23"' EXIT
 stand23=$(python3 scripts/handbook-stand.py "$repo-ili23")
 stand24=$(python3 scripts/handbook-stand.py "$repo")
-awk -v repo="$repo" -v a="$stand23" -v b="$stand24" '
+awk -v repo="$repo" -v a="$stand23" -v b="$stand24" -v site_url="${BIBLIOS_SITE_URL:-}" '
+  site_url != "" && /^  url:/ {print "  url: " site_url; next}
   /^    - id:/ {book=($3=="userhb")}
   book && /^      url:/ {print "      url: " repo; next}
   {print}

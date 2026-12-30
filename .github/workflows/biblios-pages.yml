@@ -1,0 +1,68 @@
+name: Build and deploy Biblios site
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/configure-pages@v5
+      - name: Download and verify Biblios
+        run: ./scripts/install.sh
+      - name: Build site
+        env:
+          BIBLIOS_SITE_URL: https://edigonzales.github.io/docs_interlis_guru/
+        run: |
+          set -eu
+          git clone --branch ili24 https://github.com/edigonzales/doc-interlis-userhb.git build/handbook
+          git -C build/handbook branch ili23 origin/ili23
+          ./scripts/build-site.sh
+      - name: Check downloads
+        run: |
+          set -eu
+          for version in ili23 ili24; do
+            dir="site/userhb/$version"
+            for format in pdf docx; do
+              file="userhb-$version.$format"
+              test -s "$dir/$file"
+              grep -Fq "href=\"$file\"" "$dir/index.html"
+            done
+          done
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

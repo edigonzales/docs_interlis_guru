@@ -161,3 +161,17 @@ bleibt das bisherige Portal online. Nach dem Deployment dieselbe Prüfung
 mit `python3 scripts/check-downloads.py https://docs.interlis.guru` ausführen.
 Bei einem bestätigten Auslieferungsfehler die letzte funktionierende
 Portalausgabe über Codeberg Pages erneut bereitstellen.
+
+## GitHub Pages
+
+Der Workflow `Build and deploy Biblios site` baut bei einem Push auf
+`main` oder manuell die Website und veröffentlicht das geprüfte
+`site/`-Verzeichnis über GitHub Pages. Die Testadresse lautet
+https://edigonzales.github.io/docs_interlis_guru/ . Die Domain
+`docs.interlis.guru` bleibt vorerst bei Codeberg.
+
+Biblios lädt das veröffentlichte Thoth-Snapshot-JAR über
+`scripts/install.sh`. Die Handbücher kommen von GitHub. Die Quelle für
+ili2db bleibt bis zu deren Migration auf Codeberg erreichbar. Bei einer
+späteren Domainumstellung müssen Biblios-URL, Pages-Einstellungen und DNS
+gemeinsam angepasst werden.

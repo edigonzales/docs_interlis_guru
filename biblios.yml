@@ -20,7 +20,7 @@ content:
   sources:
     - id: refhb
       display_name: INTERLIS Referenzhandbuch
-      url: https://codeberg.org/edigonzales/doc-interlis-refhb24.git
+      url: https://github.com/edigonzales/doc-interlis-refhb.git
       #url: file:///Users/stefan/sources/doc-interlis-refhb24
       branches:
         - name: main
@@ -34,7 +34,7 @@ content:
 
     - id: userhb
       display_name: INTERLIS Benutzerhandbuch
-      url: https://codeberg.org/edigonzales/doc-interlis-userhb.git
+      url: https://github.com/edigonzales/doc-interlis-userhb.git
       #url: file:///Users/stefan/sources/doc-interlis-userhb
       branches:
         - name: ili23
